@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Laboratory Test Result Entry</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #172554;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            background: #eff6ff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            line-height: 2;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 22px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel {
+            margin-left: 15px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        .errorlist {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Laboratory Test Result Entry</h2>
+
+    <div class="details">
+        <strong>Patient:</strong> {{ assignment.patient.full_name }}<br>
+        <strong>Patient ID:</strong> {{ assignment.patient.patient_id }}<br>
+        <strong>Test Name:</strong> {{ assignment.lab_test.test_name }}<br>
+        <strong>Test ID:</strong> {{ assignment.lab_test.test_id }}<br>
+        <strong>Current Status:</strong> {{ assignment.status }}
+    </div>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Test Result</label>
+            {{ form.result_value }}
+            {{ form.result_value.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>Unit</label>
+            {{ form.unit }}
+            {{ form.unit.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>Reference Range</label>
+            {{ form.reference_range }}
+            {{ form.reference_range.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>Remarks</label>
+            {{ form.remarks }}
+            {{ form.remarks.errors }}
+        </div>
+
+        <button type="submit">Save Test Result</button>
+
+        <a href="{% url 'assignment_list' %}" class="cancel">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+</body>
+</html>

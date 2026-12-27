@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Test Assignments</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            color: #17365d;
+        }
+
+        .subtitle {
+            color: #718096;
+        }
+
+        .header-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .assign-button {
+            background: #198754;
+        }
+
+        .search-box, .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        input {
+            width: 70%;
+            max-width: 500px;
+            padding: 12px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 12px 18px;
+            border: none;
+            background: #1769aa;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1050px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e6ebf1;
+        }
+
+        th {
+            background: #edf3fa;
+            color: #17365d;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            font-size: 13px;
+        }
+
+        .completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .action-button {
+            padding: 8px 12px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            white-space: nowrap;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #1769aa;
+            text-decoration: none;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <div>
+            <h1>Patient Test Assignments</h1>
+
+            <p class="subtitle">
+                Manage and monitor laboratory tests assigned to patients.
+            </p>
+        </div>
+
+        <div class="header-buttons">
+
+            <a href="{% url 'assign_test' %}" class="button assign-button">
+                + Assign New Test
+            </a>
+
+            <a href="{% url 'labtest_dashboard' %}" class="button">
+                Lab Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="search-box">
+
+        <form method="GET">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search patient, test ID, test name or status..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit">Search</button>
+
+            <a href="{% url 'assignment_list' %}" class="back-link">
+                Clear
+            </a>
+
+        </form>
+
+    </div>
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Patient ID</th>
+                    <th>Patient Name</th>
+                    <th>Test ID</th>
+                    <th>Test Name</th>
+                    <th>Assigned Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for assignment in assignments %}
+
+                <tr>
+
+                    <td>{{ assignment.patient.patient_id }}</td>
+
+                    <td>{{ assignment.patient.full_name }}</td>
+
+                    <td>{{ assignment.lab_test.test_id }}</td>
+
+                    <td>{{ assignment.lab_test.test_name }}</td>
+
+                    <td>{{ assignment.assigned_date|date:"d-m-Y" }}</td>
+
+                    <td>
+                        <span class="status
+                            {% if assignment.status == 'Completed' %}completed
+                            {% elif assignment.status == 'In Progress' %}progress
+                            {% elif assignment.status == 'Cancelled' %}cancelled
+                            {% endif %}">
+                            {{ assignment.status }}
+                        </span>
+                    </td>
+
+                    <td>{{ assignment.notes|default:"-" }}</td>
+
+                    <td>
+                        <a
+                            href="{% url 'update_assignment_status' assignment.id %}"
+                            class="action-button">
+                            Update Status
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="8" class="empty">
+                        No patient test assignments found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'labtest_dashboard' %}" class="back-link">
+        ← Back to Laboratory Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

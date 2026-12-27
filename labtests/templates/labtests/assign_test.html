@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assign Laboratory Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 15px;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+            color: #17365d;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button, .cancel {
+            display: inline-block;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button {
+            background: #17365d;
+            color: white;
+        }
+
+        button:hover {
+            background: #244b78;
+        }
+
+        .cancel {
+            background: #e2e8f0;
+            color: #1e293b;
+            margin-left: 8px;
+        }
+
+        .messages {
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .errorlist {
+            color: #dc2626;
+        }
+
+        .actions {
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Assign Laboratory Test</h2>
+
+    <p class="subtitle">
+        Select a patient and assign a laboratory test.
+    </p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="messages">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        <label for="{{ form.patient.id_for_label }}">
+            Select Patient
+        </label>
+        {{ form.patient }}
+        {{ form.patient.errors }}
+
+        <label for="{{ form.lab_test.id_for_label }}">
+            Select Laboratory Test
+        </label>
+        {{ form.lab_test }}
+        {{ form.lab_test.errors }}
+
+        <label for="{{ form.notes.id_for_label }}">
+            Additional Notes
+        </label>
+        {{ form.notes }}
+        {{ form.notes.errors }}
+
+        <div class="actions">
+            <button type="submit">Assign Test</button>
+
+            <a href="{% url 'assignment_list' %}" class="cancel">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>

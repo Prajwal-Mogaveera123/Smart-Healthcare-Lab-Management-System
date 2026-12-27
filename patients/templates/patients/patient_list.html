@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #123b63;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        .top-buttons {
+            margin-bottom: 25px;
+        }
+
+        .top-buttons a {
+            display: inline-block;
+            background: #123b63;
+            color: white;
+            padding: 11px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-right: 8px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            min-width: 0;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 12px 22px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #125ca5;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #eaf2f9;
+            color: #123b63;
+        }
+
+        tr:hover {
+            background: #f7faff;
+        }
+
+        .actions a {
+            display: inline-block;
+            margin: 3px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .view {
+            color: #1976d2;
+        }
+
+        .edit {
+            color: #e69500;
+        }
+
+        .delete {
+            color: #d32f2f;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            padding: 25px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .search-form {
+                flex-wrap: wrap;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Patient Management</h1>
+
+    <p class="subtitle">
+        Manage, search and view registered patient information.
+    </p>
+
+    <div class="top-buttons">
+        <a href="{% url 'dashboard' %}">Dashboard</a>
+
+        <a href="{% url 'register_patient' %}">
+            + Register Patient
+        </a>
+    </div>
+
+    <form method="GET" class="search-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by Patient ID, Name or Phone Number"
+            value="{{ search_query }}"
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    <div class="table-container">
+
+        <table>
+
+            <tr>
+                <th>Patient ID</th>
+                <th>Full Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for patient in patients %}
+
+            <tr>
+                <td>{{ patient.patient_id }}</td>
+
+                <td>{{ patient.full_name }}</td>
+
+                <td>{{ patient.age }}</td>
+
+                <td>{{ patient.gender }}</td>
+
+                <td>{{ patient.phone }}</td>
+
+                <td>{{ patient.email|default:"-" }}</td>
+
+                <td class="actions">
+
+                    <a class="view"
+                       href="{% url 'patient_details' patient.id %}">
+                        View
+                    </a>
+
+                    <a class="edit"
+                       href="{% url 'edit_patient' patient.id %}">
+                        Edit
+                    </a>
+
+                    <a class="delete"
+                       href="{% url 'delete_patient' patient.id %}">
+                        Delete
+                    </a>
+
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7" class="empty">
+                    No Patients Found
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>

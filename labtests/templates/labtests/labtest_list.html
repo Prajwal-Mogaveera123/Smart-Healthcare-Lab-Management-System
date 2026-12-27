@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Laboratory Tests</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            color: #172b4d;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #176b87;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #172b4d;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f1f5f9;
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Laboratory Test Management</h2>
+
+    <a href="{% url 'register_labtest' %}" class="btn">
+        + Add New Test
+    </a>
+    <form method="GET" style="margin-bottom: 20px;">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search by Test ID, Test Name or Category"
+        value="{{ search_query }}"
+        style="padding: 10px; width: 65%; border: 1px solid #ccc; border-radius: 5px;"
+    >
+
+    <button
+        type="submit"
+        style="padding: 10px 18px; background: #176b87; color: white; border: none; border-radius: 5px; cursor: pointer;"
+    >
+        Search
+    </button>
+
+    <a href="{% url 'labtest_list' %}">
+        Clear
+    </a>
+
+</form>
+
+    <table>
+        <tr>
+            <th>Test ID</th>
+            <th>Test Name</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+            <th>Description</th>
+            <th>Action</th>
+        </tr>
+
+        {% for test in tests %}
+        <tr>
+            <td>{{ test.test_id }}</td>
+            <td>{{ test.test_name }}</td>
+            <td>{{ test.category }}</td>
+            <td>₹{{ test.price }}</td>
+            <td>{{ test.description|default:"-" }}</td>
+            <td>
+    <td>
+    <a href="{% url 'edit_labtest' test.id %}"
+       style="background:#176b87; color:white; padding:7px 12px; text-decoration:none; border-radius:4px;">
+        Edit
+    </a>
+
+    <a href="{% url 'delete_labtest' test.id %}"
+       style="background:#dc3545; color:white; padding:7px 12px; text-decoration:none; border-radius:4px; margin-left:5px;">
+        Delete
+    </a>
+</td>
+</td>
+        </tr>
+
+        {% empty %}
+        <tr>
+            <td colspan="5" class="empty">
+                No laboratory tests available.
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

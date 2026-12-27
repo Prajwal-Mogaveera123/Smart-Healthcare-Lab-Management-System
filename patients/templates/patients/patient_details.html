@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Details</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            padding: 30px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #00000012;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1565c0;
+        }
+
+        p {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        strong {
+            display: inline-block;
+            width: 160px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            color: white;
+            background: #1565c0;
+            padding: 11px 18px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .history-button {
+            background: #198754;
+        }
+
+        .button:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            strong {
+                width: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Patient Details</h2>
+
+    <p>
+        <strong>Patient ID:</strong>
+        {{ patient.patient_id }}
+    </p>
+
+    <p>
+        <strong>Full Name:</strong>
+        {{ patient.full_name }}
+    </p>
+
+    <p>
+        <strong>Age:</strong>
+        {{ patient.age }}
+    </p>
+
+    <p>
+        <strong>Gender:</strong>
+        {{ patient.gender }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ patient.phone }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ patient.email|default:"-" }}
+    </p>
+
+    <p>
+        <strong>Address:</strong>
+        {{ patient.address }}
+    </p>
+
+    <div class="buttons">
+
+        <a
+            href="{% url 'patient_test_history' patient.id %}"
+            class="button history-button">
+            View Test History
+        </a>
+
+        <a
+            href="{% url 'patient_list' %}"
+            class="button">
+            Back to Patient List
+        </a>
+        <a href="{% url 'patient_lab_report' patient.id %}"
+   class="button">
+    Generate Lab Report
+</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

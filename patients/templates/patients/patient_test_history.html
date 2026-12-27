@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Test History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            color: #263445;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 25px;
+        }
+
+        .patient-card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .patient-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .detail-label {
+            color: #718096;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            font-weight: bold;
+            color: #17365d;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        .stat-card h3 {
+            color: #718096;
+            font-size: 14px;
+            margin-top: 0;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #17365d;
+            margin-bottom: 0;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 2px 8px #0000000d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e6ebf1;
+        }
+
+        th {
+            background: #edf3fa;
+            color: #17365d;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #fff3cd;
+            color: #856404;
+            font-size: 13px;
+        }
+
+        .completed {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .progress {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #718096;
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 18px;
+            background: #1769aa;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Patient Test History</h1>
+
+    <p class="subtitle">
+        View all laboratory tests assigned to this patient.
+    </p>
+
+    <!-- Patient Information -->
+
+    <div class="patient-card">
+
+        <h2>Patient Information</h2>
+
+        <div class="patient-details">
+
+            <div>
+                <div class="detail-label">Patient ID</div>
+                <div class="detail-value">
+                    {{ patient.patient_id }}
+                </div>
+            </div>
+
+            <div>
+                <div class="detail-label">Patient Name</div>
+                <div class="detail-value">
+                    {{ patient.full_name }}
+                </div>
+            </div>
+
+            <div>
+                <div class="detail-label">Age</div>
+                <div class="detail-value">
+                    {{ patient.age }}
+                </div>
+            </div>
+
+            <div>
+                <div class="detail-label">Gender</div>
+                <div class="detail-value">
+                    {{ patient.gender }}
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Test Statistics -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Assigned Tests</h3>
+            <p>{{ total_tests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Tests</h3>
+            <p>{{ completed_tests }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Tests</h3>
+            <p>{{ pending_tests }}</p>
+        </div>
+
+    </div>
+
+    <!-- Test History Table -->
+
+    <div class="table-container">
+
+        <h2>Laboratory Test History</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Test ID</th>
+                    <th>Test Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Assigned Date</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for assignment in assignments %}
+
+                <tr>
+
+                    <td>{{ assignment.lab_test.test_id }}</td>
+
+                    <td>{{ assignment.lab_test.test_name }}</td>
+
+                    <td>{{ assignment.lab_test.category }}</td>
+
+                    <td>₹{{ assignment.lab_test.price }}</td>
+
+                    <td>
+                        {{ assignment.assigned_date|date:"d-m-Y" }}
+                    </td>
+
+                    <td>
+                        <span class="status
+                            {% if assignment.status == 'Completed' %}completed
+                            {% elif assignment.status == 'In Progress' %}progress
+                            {% elif assignment.status == 'Cancelled' %}cancelled
+                            {% endif %}">
+                            {{ assignment.status }}
+                        </span>
+                    </td>
+
+                    <td>{{ assignment.notes|default:"-" }}</td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="7" class="empty">
+                        No laboratory tests have been assigned to this patient.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a href="{% url 'patient_list' %}" class="back-button">
+        ← Back to Patient List
+    </a>
+
+</div>
+
+</body>
+</html>

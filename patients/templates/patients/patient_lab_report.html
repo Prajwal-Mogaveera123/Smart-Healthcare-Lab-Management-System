@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Laboratory Report</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .report-container {
+            max-width: 950px;
+            margin: auto;
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 18px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #1e3a8a;
+            margin-bottom: 8px;
+        }
+
+        .patient-info {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .patient-info h3 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .section-title {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8fafc;
+        }
+
+        .status {
+            font-weight: bold;
+        }
+
+        .completed {
+            color: green;
+        }
+
+        .pending {
+            color: #d97706;
+        }
+
+        .no-result {
+            color: #dc2626;
+        }
+
+        .footer {
+            text-align: center;
+            border-top: 1px solid #cbd5e1;
+            padding-top: 20px;
+            color: #64748b;
+        }
+
+        .buttons {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .buttons a, .buttons button {
+            display: inline-block;
+            padding: 11px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            background: #1e3a8a;
+            color: white;
+            font-size: 14px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .report-container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            .buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="report-container">
+
+    <div class="header">
+        <h1>SMART HEALTHCARE LABORATORY</h1>
+        <p>Patient Laboratory Test Report</p>
+    </div>
+
+    <div class="patient-info">
+
+        <h3>Patient Information</h3>
+
+        <div class="info-grid">
+
+            <p><strong>Patient ID:</strong> {{ patient.patient_id }}</p>
+
+            <p><strong>Patient Name:</strong> {{ patient.full_name }}</p>
+
+            <p><strong>Age:</strong> {{ patient.age }}</p>
+
+            <p><strong>Gender:</strong> {{ patient.gender }}</p>
+
+            <p><strong>Phone:</strong> {{ patient.phone }}</p>
+
+            <p><strong>Email:</strong> {{ patient.email|default:"Not Provided" }}</p>
+
+            <p><strong>Address:</strong> {{ patient.address }}</p>
+
+            <p><strong>Registration Date:</strong> {{ patient.registration_date|date:"d-m-Y" }}</p>
+
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Laboratory Test Details</h3>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Test ID</th>
+                <th>Test Name</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Result</th>
+                <th>Unit</th>
+                <th>Reference Range</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for record in report_records %}
+
+            <tr>
+
+                <td>{{ record.assignment.lab_test.test_id }}</td>
+
+                <td>{{ record.assignment.lab_test.test_name }}</td>
+
+                <td>{{ record.assignment.lab_test.category }}</td>
+
+                <td class="status
+                    {% if record.assignment.status == 'Completed' %}
+                        completed
+                    {% else %}
+                        pending
+                    {% endif %}">
+                    {{ record.assignment.status }}
+                </td>
+
+                {% if record.result %}
+
+                    <td>{{ record.result.result_value }}</td>
+
+                    <td>{{ record.result.unit|default:"-" }}</td>
+
+                    <td>{{ record.result.reference_range|default:"-" }}</td>
+
+                {% else %}
+
+                    <td class="no-result">Not Available</td>
+
+                    <td>-</td>
+
+                    <td>-</td>
+
+                {% endif %}
+
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="7" style="text-align:center;">
+                    No laboratory tests assigned to this patient.
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <h3 class="section-title">Additional Remarks</h3>
+
+    {% for record in report_records %}
+
+        {% if record.result and record.result.remarks %}
+
+            <p>
+                <strong>{{ record.assignment.lab_test.test_name }}:</strong>
+                {{ record.result.remarks }}
+            </p>
+
+        {% endif %}
+
+    {% empty %}
+
+        <p>No remarks available.</p>
+
+    {% endfor %}
+
+    <div class="footer">
+        <p>Computer-generated laboratory report.</p>
+        <p>Smart Healthcare Laboratory Management System</p>
+    </div>
+
+    <div class="buttons">
+
+        <button onclick="window.print()">Print Report</button>
+
+        <a href="{% url 'patient_list' %}">Back to Patient List</a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
